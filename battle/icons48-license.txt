@@ -1,0 +1,131 @@
+Pixelated, recolored and beveled from Game-icons.net via Iconify game-icons 1.2.4.
+https://creativecommons.org/licenses/by/3.0/
+https://github.com/game-icons/icons/blob/master/lorc/arrowhead.svg
+https://github.com/game-icons/icons/blob/master/darkzaitzev/big-gear.svg
+https://github.com/game-icons/icons/blob/master/lorc/book-cover.svg
+https://github.com/game-icons/icons/blob/master/delapouite/bow-arrow.svg
+https://github.com/game-icons/icons/blob/master/lorc/broadsword.svg
+https://github.com/game-icons/icons/blob/master/delapouite/camping-tent.svg
+https://github.com/game-icons/icons/blob/master/sbed/cancel.svg
+https://github.com/game-icons/icons/blob/master/lorc/cartwheel.svg
+https://github.com/game-icons/icons/blob/master/delapouite/check-mark.svg
+https://github.com/game-icons/icons/blob/master/skoll/click.svg
+https://github.com/game-icons/icons/blob/master/lorc/comet-spark.svg
+https://github.com/game-icons/icons/blob/master/lorc/compass.svg
+https://github.com/game-icons/icons/blob/master/lorc/crested-helmet.svg
+https://github.com/game-icons/icons/blob/master/lorc/crossed-bones.svg
+https://github.com/game-icons/icons/blob/master/lorc/crossed-swords.svg
+https://github.com/game-icons/icons/blob/master/lorc/crown.svg
+https://github.com/game-icons/icons/blob/master/lorc/cut-diamond.svg
+https://github.com/game-icons/icons/blob/master/lorc/cycle.svg
+https://github.com/game-icons/icons/blob/master/sbed/death-skull.svg
+https://github.com/game-icons/icons/blob/master/lorc/drop.svg
+https://github.com/game-icons/icons/blob/master/lorc/envelope.svg
+https://github.com/game-icons/icons/blob/master/delapouite/eye-of-horus.svg
+https://github.com/game-icons/icons/blob/master/delapouite/fast-forward-button.svg
+https://github.com/game-icons/icons/blob/master/delapouite/film-strip.svg
+https://github.com/game-icons/icons/blob/master/carl-olsen/flame.svg
+https://github.com/game-icons/icons/blob/master/lorc/flying-flag.svg
+https://github.com/game-icons/icons/blob/master/skoll/hearts.svg
+https://github.com/game-icons/icons/blob/master/sbed/help.svg
+https://github.com/game-icons/icons/blob/master/lorc/horse-head.svg
+https://github.com/game-icons/icons/blob/master/lorc/hospital-cross.svg
+https://github.com/game-icons/icons/blob/master/lorc/hourglass.svg
+https://github.com/game-icons/icons/blob/master/lorc/hunting-horn.svg
+https://github.com/game-icons/icons/blob/master/delapouite/imperial-crown.svg
+https://github.com/game-icons/icons/blob/master/delapouite/jewel-crown.svg
+https://github.com/game-icons/icons/blob/master/lorc/locked-chest.svg
+https://github.com/game-icons/icons/blob/master/lorc/mail-shirt.svg
+https://github.com/game-icons/icons/blob/master/lorc/meat.svg
+https://github.com/game-icons/icons/blob/master/lorc/medal.svg
+https://github.com/game-icons/icons/blob/master/delapouite/musical-notes.svg
+https://github.com/game-icons/icons/blob/master/darkzaitzev/ninja-head.svg
+https://github.com/game-icons/icons/blob/master/lorc/octogonal-eye.svg
+https://github.com/game-icons/icons/blob/master/skoll/open-treasure-chest.svg
+https://github.com/game-icons/icons/blob/master/guard13007/pause-button.svg
+https://github.com/game-icons/icons/blob/master/delapouite/photo-camera.svg
+https://github.com/game-icons/icons/blob/master/delapouite/plain-circle.svg
+https://github.com/game-icons/icons/blob/master/delapouite/plain-padlock.svg
+https://github.com/game-icons/icons/blob/master/delapouite/plain-square.svg
+https://github.com/game-icons/icons/blob/master/guard13007/play-button.svg
+https://github.com/game-icons/icons/blob/master/delapouite/present.svg
+https://github.com/game-icons/icons/blob/master/lorc/rally-the-troops.svg
+https://github.com/game-icons/icons/blob/master/lorc/return-arrow.svg
+https://github.com/game-icons/icons/blob/master/lorc/ringing-bell.svg
+https://github.com/game-icons/icons/blob/master/delapouite/round-star.svg
+https://github.com/game-icons/icons/blob/master/lorc/scroll-unfurled.svg
+https://github.com/game-icons/icons/blob/master/sbed/shield.svg
+https://github.com/game-icons/icons/blob/master/delapouite/shop.svg
+https://github.com/game-icons/icons/blob/master/delapouite/speaker.svg
+https://github.com/game-icons/icons/blob/master/lorc/stone-tower.svg
+https://github.com/game-icons/icons/blob/master/lorc/sun.svg
+https://github.com/game-icons/icons/blob/master/lorc/swap-bag.svg
+https://github.com/game-icons/icons/blob/master/lorc/target-arrows.svg
+https://github.com/game-icons/icons/blob/master/delapouite/three-friends.svg
+https://github.com/game-icons/icons/blob/master/delapouite/ticket.svg
+https://github.com/game-icons/icons/blob/master/delapouite/totem.svg
+https://github.com/game-icons/icons/blob/master/delapouite/tower-flag.svg
+https://github.com/game-icons/icons/blob/master/delapouite/vibrating-smartphone.svg
+https://github.com/game-icons/icons/blob/master/lorc/visored-helm.svg
+https://github.com/game-icons/icons/blob/master/lorc/vortex.svg
+https://github.com/game-icons/icons/blob/master/lorc/wizard-staff.svg
+Icons provided under the Creative Commons 3.0 BY or CC0 if mentioned below.
+
+Each sub-folders in this archive correspond to a different contributor :
+
+- Lorc, http://lorcblog.blogspot.com
+- Delapouite, http://delapouite.com
+- John Colburn, http://ninmunanmu.com
+- Felbrigg, http://blackdogofdoom.blogspot.co.uk
+- John Redman, http://www.uniquedicetowers.com
+- Carl Olsen, https://twitter.com/unstoppableCarl
+- Sbed, http://opengameart.org/content/95-game-icons
+- PriorBlue
+- Willdabeast, http://wjbstories.blogspot.com
+- Viscious Speed, http://viscious-speed.deviantart.com - CC0
+- Lord Berandas, http://berandas.deviantart.com
+- Irongamer, http://ecesisllc.wix.com/home
+- HeavenlyDog, http://www.gnomosygoblins.blogspot.com
+- Lucas
+- Faithtoken, http://fungustoken.deviantart.com
+- Skoll
+- Andy Meneely, http://www.se.rit.edu/~andy/
+- Cathelineau
+- Kier Heyl
+- Aussiesim
+- Sparker, http://citizenparker.com
+- Zeromancer - CC0
+- Rihlsul
+- Quoting
+- Guard13007, https://guard13007.com
+- DarkZaitzev, http://darkzaitzev.deviantart.com
+- SpencerDub
+- GeneralAce135
+- Zajkonur
+- Catsu
+- Starseeker
+- Pepijn Poolman
+- Pierre Leducq
+- Caro Asercion
+- SeregaCthtuf
+
+Please, include a mention "Icons made by {author}" in your derivative work.
+
+If you use them in one of your project, don't hesitate to drop a message to delapouite@gmail.com or ping @GameIcons on twitter.
+
+More info and icons available at https://game-icons.net
+  // Lorc https://game-icons.net/1x1/lorc/snowflake-2.html
+  // Lorc https://game-icons.net/1x1/lorc/burning-meteor.html
+  // Lorc https://game-icons.net/1x1/lorc/ghost.html
+  // Lorc https://game-icons.net/1x1/lorc/whirlwind.html
+  // Lorc https://game-icons.net/1x1/lorc/power-lightning.html
+  // Lorc https://game-icons.net/1x1/lorc/frozen-orb.html
+  // Lorc https://game-icons.net/1x1/lorc/spears.html
+  // Delapouite https://game-icons.net/1x1/delapouite/healing-shield.html
+  // Lorc https://game-icons.net/1x1/lorc/striking-arrows.html
+  // Lorc https://game-icons.net/1x1/lorc/ringing-bell.html
+  // Lorc https://game-icons.net/1x1/lorc/arcing-bolt.html
+  // Lorc https://game-icons.net/1x1/lorc/heavy-rain.html
+  // Delapouite https://game-icons.net/1x1/delapouite/mighty-horn.html
+  // Delapouite https://game-icons.net/1x1/delapouite/log.html
+  // Lorc https://game-icons.net/1x1/lorc/dragon-head.html
