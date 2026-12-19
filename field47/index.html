@@ -1,0 +1,14 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Internal playtest</title>
+<body style="color:#f5e1b1;background:#191418;text-align:center;padding:12vh 12px;font:18px system-ui"><p id="state">Opening playtest…</p>
+<script>
+(async()=>{
+ const token=location.hash.slice(1)
+ if(!/^[a-f0-9]{64}$/.test(token)) throw Error()
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(token.match(/../g),e=>parseInt(e,16)),'AES-GCM',false,['decrypt'])
+ const data=await fetch(location.search==='?desk'?'../field44/desk.bin':'game.bin?v=47',{cache:'no-cache'})
+ const bytes=new Uint8Array(await data.arrayBuffer())
+ const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))
+ const html=await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+ document.open();document.write(html);document.close()
+})().catch(()=>document.getElementById('state').textContent='Open the complete private test link in an updated browser.')
+</script>
