@@ -95,7 +95,7 @@ async function load(){
  const key=await crypto.subtle.importKey('raw',Uint8Array.from(token.match(/../g),e=>parseInt(e,16)),'AES-GCM',false,['decrypt'])
  const controller=new AbortController()
  timer=setTimeout(()=>{controller.abort();fail()},90000)
- const res=await fetch('game.bin?v=r61a',{signal:controller.signal})
+ const res=await fetch('game.bin?v=r61b',{signal:controller.signal})
  if(!res.ok)throw Error('download')
  const size=Number(res.headers.get('Content-Length'))||6900000
  let data
