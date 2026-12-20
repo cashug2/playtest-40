@@ -1,7 +1,7 @@
 // Stage a whole revision before activating. A running battle keeps its own assets.
 const version='r61g'
 const prefix='evermarch-king-'
-const bundle=prefix+version
+const bundle=prefix+version+'-direct'
 const music='evermarch-public-music'
 const files=['./','ride.webp','banner.png','title.svg','icon-32.png','icon-180.png','icon-192.png','icon-512.png','maskable.png','manifest.webmanifest','field.bin?v='+version]
 const local=path=>new URL(path,self.registration.scope).href
@@ -10,6 +10,8 @@ const tracks=new Set(Array.from({length:8},(_,i)=>local('./music/'+(i+1)+'.m4a')
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(bundle)
  await cache.addAll(files.map(path=>new Request(local(path),{cache:'reload'})))
+ // Activate the new shell without reloading an in-progress game.
+ await self.skipWaiting()
 })())
 self.onactivate=e=>e.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==bundle&&key!==music)await caches.delete(key)
