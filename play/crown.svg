@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Loot &amp; Conquer">
+ <defs><linearGradient id="metal" x2="0" y2="1">
+ <stop stop-color="#fffad7"/><stop offset=".43" stop-color="#ffde85"/><stop offset=".48" stop-color="#ffc053"/><stop offset=".85" stop-color="#ed8c32"/><stop offset="1" stop-color="#ffc360"/>
+ </linearGradient></defs><rect width="100" height="100" fill="#181628"/><path d="M9 12H91V74L50 96L9 74Z" fill="#175059" stroke="#c28342" stroke-width="3"/><g transform="translate(50 50) scale(1.18)"><g stroke-linejoin="miter">
+<path d="M-32 -17L-14 -7 0 -31 14 -7 32 -17 25 12H-25Z" fill="url(#metal)" stroke="#271526" stroke-width="5"/>
+<path d="M-27 -10L-14 -3 0 -26 14 -3 27 -10 23 10H-23Z" fill="url(#metal)"/>
+<path d="M-23 15H23V21H-23Z" fill="#ffb950"/>
+<path d="M0 -13L8 0 0 10 -8 0Z" fill="#7a2824"/><path d="M0 -9L5 0 0 5 -5 0Z" fill="#ed4330"/>
+<path d="M0 -9V0H-5Z" fill="#ffd887"/>
+</g></g></svg>

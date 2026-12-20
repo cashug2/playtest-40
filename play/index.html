@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#191528"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Loot &amp; Conquer</title>
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" as="image" href="ride.webp" fetchpriority="high">
+<link rel="preload" as="image" href="title.svg">
+<style>html,body{margin:0;overflow:hidden;background:#171326}</style>
+</head>
+<body>
+<div id="prologue"></div>
+<script>
+(()=>{
+const cover=document.getElementById('prologue'), stage=cover.attachShadow({mode:'open'})
+stage.innerHTML=`
+<style>
+:host{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:#181425;transition:opacity .34s ease-out;touch-action:none;color:#fff1ca;font:600 15px Georgia,serif;text-align:center}
+:host(.out){opacity:0;pointer-events:none}
+.world{position:absolute;inset:0;margin:auto;width:min(100vw,70dvh);height:100%;overflow:hidden;background:#19162c}
+.world:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 76%,#110e1a61 86%,#0f0d1afc)}
+.ride{width:100%;height:100%;object-fit:cover;object-position:42% 36%;display:block}
+.title{position:absolute;left:50%;width:min(92vw,47dvh);top:max(4.2%,env(safe-area-inset-top));transform:translateX(-50%);filter:drop-shadow(0 5px 9px #110b1b99);animation:appear .65s ease-out both}
+.dust{position:absolute;inset:0;pointer-events:none}
+.dust i{position:absolute;width:2px;height:3px;background:#ffcd71;box-shadow:0 0 5px #ff5715;animation:ember 3s linear infinite;opacity:0}
+.dock{position:absolute;left:50%;bottom:max(calc(env(safe-area-inset-bottom) + 18px),5.8%);transform:translateX(-50%);width:min(74vw,37dvh);text-shadow:0 2px 3px #100813,0 0 6px #110d19}
+#words{margin:0 0 11px;line-height:1.3;font-size:clamp(13px,1.9dvh,17px);letter-spacing:.03em}
+.rail{position:relative;background:#2b1c27;border:1px solid #c88e55;height:6px;padding:2px;box-shadow:0 0 0 2px #1a111c}
+.rail:before,.rail:after{content:"";position:absolute;top:0;left:-5px;width:8px;height:8px;transform:rotate(45deg);background:#efb259;border:1px solid #471e19;box-shadow:inset 0 0 0 2px #ffe3a6}
+.rail:after{left:auto;right:-5px}
+#gold{height:100%;width:100%;background:linear-gradient(#fff0ae 0 24%,#ffbe50 25% 70%,#dc632e 71%);transform:scaleX(.01);transform-origin:left;transition:transform .18s ease-out}
+#retry{font:bold 16px Georgia,serif;min-height:46px;color:#2b1320;background:#ffbd62;border:2px solid #ffe4aa;padding:8px 32px}
+@keyframes appear{from{opacity:0;transform:translate(-50%,6px)}}
+@keyframes ember{0%{transform:translate(0,0)}15%,55%{opacity:.83}100%{opacity:0;transform:translate(21px,-84px)}}
+@media(prefers-reduced-motion:reduce){:host,.title,.dust i,#gold{animation:none;transition:none}}
+</style>
+<div class="world"><img class="ride" alt="" src="ride.webp"><div class="dust"></div></div>
+<img class="title" src="title.svg" alt="Loot &amp; Conquer">
+<div class="dock"><p id="words" role="status">Gathering the army…</p><div class="rail"><div id="gold"></div></div><button id="retry" hidden>Try again</button></div>`
+const q=s=>stage.querySelector(s), bar=q('#gold'),words=q('#words'),retry=q('#retry')
+for(let i=0;i<25;i++){
+ const b=document.createElement('i')
+ b.style.cssText='left:'+((i*53)%99)+'%;bottom:'+((i*31)%47)+'%;animation-delay:-'+(i*.629)+'s;animation-duration:'+(2+i%5*.44)+'s'
+ q('.dust').append(b)
+}
+let complete=false,failed=false, timer
+function progress(f){bar.style.transform='scaleX('+f+')'}
+function fail(invalid=false){
+ if(complete||failed)return
+ failed=true
+ clearTimeout(timer)
+ document.body.inert=false
+ words.textContent=invalid?'Open the full invitation link to play.':'The game couldn’t load. Check your connection and try again.'
+ q('.rail').hidden=true
+ retry.hidden=invalid
+ retry.onclick=()=>location.reload()
+}
+const started=performance.now(), wait=ms=>new Promise(r=>setTimeout(r,ms))
+window.enterBattle=async()=>{
+ clearTimeout(timer)
+ if(failed)return
+ complete=true
+ progress(1);words.textContent='Ready for battle'
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(!calm)await wait(Math.max(190,1700-(performance.now()-started)))
+ cover.classList.add('out')
+ if(!calm)await wait(350)
+ cover.remove()
+ delete window.enterBattle
+}
+async function load(){
+ const token=location.hash.slice(1)
+ if(!/^[a-f0-9]{64}$/.test(token)){fail(true);return}
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(token.match(/../g),e=>parseInt(e,16)),'AES-GCM',false,['decrypt'])
+ const controller=new AbortController()
+ timer=setTimeout(()=>{controller.abort();fail()},90000)
+ const res=await fetch('game.bin?v=54march1',{signal:controller.signal})
+ if(!res.ok)throw Error('download')
+ const size=Number(res.headers.get('Content-Length'))||6900000
+ let data
+ if(res.body?.getReader){
+  const reader=res.body.getReader(),parts=[]
+  let n=0
+  while(true){
+   const next=await reader.read()
+   if(next.done)break
+   parts.push(next.value);n+=next.value.length
+   progress(.04+.75*Math.min(1,n/size))
+  }
+  data=new Uint8Array(n)
+  let offset=0
+  for(const p of parts){data.set(p,offset);offset+=p.length}
+ }else data=new Uint8Array(await res.arrayBuffer())
+ progress(.8);words.textContent='Preparing the siege…'
+ const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.slice(12))
+ const html=await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+ progress(.9)
+ if(failed)return
+ const parsed=new DOMParser().parseFromString(html,'text/html')
+ const css=document.createElement('link')
+ css.rel='stylesheet'
+ css.href=parsed.querySelector('link[rel="stylesheet"]').getAttribute('href')
+ await new Promise((resolve,reject)=>{css.onload=resolve;css.onerror=reject;document.head.append(css)})
+ if(failed)return
+ const moduleURL=parsed.querySelector('script[type=module]').getAttribute('src')
+ document.body.prepend(...Array.from(parsed.body.children))
+ progress(.96)
+ const launch=document.createElement('script')
+ launch.type='module';launch.src=moduleURL;launch.onerror=()=>fail()
+ document.head.append(launch)
+}
+load().catch(()=>fail())
+})()
+</script>
+</body></html>
