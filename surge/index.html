@@ -101,7 +101,7 @@ async function load(){
  if(location.hash)history.replaceState(null,'',location.pathname+location.search)
  const controller=new AbortController()
  timer=setTimeout(()=>{controller.abort();fail()},90000)
- const res=await fetch('field.bin?v=r62c',{signal:controller.signal})
+ const res=await fetch('field.bin?v=r62d',{signal:controller.signal})
  if(!res.ok)throw Error('download')
  const size=Number(res.headers.get('Content-Length'))||6900000
  let data

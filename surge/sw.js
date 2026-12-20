@@ -1,5 +1,5 @@
 // Stage a whole revision before activating. A running battle keeps its own assets.
-const version='r62c'
+const version='r62d'
 const prefix='evermarch-surge-'
 const bundle=prefix+version+'-ember1'
 const music='evermarch-public-music'
