@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 63 480 115" role="img" aria-label="Evermarch">
+ <defs><linearGradient id="metal" x2="0" y2="1">
+ <stop stop-color="#fffad7"/><stop offset=".43" stop-color="#ffde85"/><stop offset=".48" stop-color="#ffc053"/><stop offset=".85" stop-color="#ed8c32"/><stop offset="1" stop-color="#ffc360"/>
+ </linearGradient></defs><g transform="translate(240 77) scale(3.31)">
+ <defs><g id="EVERMARCH" fill-rule="evenodd"><path transform="translate(-68.5 0)" d="M0 0H11V4L9 2H5V6H7L9 5V10L7 8H5V13H9L12 10L11 15H0L1 13V2Z"/><path transform="translate(-55.25 0)" d="M0 0H7L5 2L8 11L11 2L9 0H15L10 15H5Z"/><path transform="translate(-39.0 0)" d="M0 0H11V4L9 2H5V6H7L9 5V10L7 8H5V13H9L12 10L11 15H0L1 13V2Z"/><path transform="translate(-25.75 0)" d="M0 0H10L13 3V6L10 9L14 15H9L6 9H5V13L7 15H0L1 13V2ZM5 2V7H8L9 6V3L8 2Z"/><path transform="translate(-10.5 0)" d="M0 0H6L9 7L12 0H18L17 2V13L18 15H12L13 13V5L9 14L5 5V13L6 15H0L1 13V2Z"/><path transform="translate(8.75 0)" d="M0 15L5 0H11L16 15H9L11 13L10 10H5L4 13L6 15ZM6 8H9L7.5 3Z"/><path transform="translate(26.0 0)" d="M0 0H10L13 3V6L10 9L14 15H9L6 9H5V13L7 15H0L1 13V2ZM5 2V7H8L9 6V3L8 2Z"/><path transform="translate(41.25 0)" d="M3 0H11V5L8 2H5L4 3V12L5 13H8L11 10V13L9 15H3L0 12V3Z"/><path transform="translate(53.5 0)" d="M0 0H7L5 2V6H10V2L8 0H15L14 2V13L15 15H8L10 13V8H5V13L7 15H0L1 13V2Z"/></g></defs>
+ <use href="#EVERMARCH" y="1.4" stroke="#130f20" stroke-width="2.6"/>
+ <use href="#EVERMARCH" stroke="#1a0f1b" stroke-width="2.35"/>
+ <use href="#EVERMARCH" y="1.05" fill="#793421" stroke="#7b341d" stroke-width=".92"/>
+ <use href="#EVERMARCH" fill="#ba6025" stroke="#ee9244" stroke-width=".48"/>
+ <use href="#EVERMARCH" y="-.28" fill="url(#metal)" stroke="#fff1a9" stroke-width=".22"/>
+ </g><path d="M42 159L224 156V161ZM438 159L256 156V161ZM230 159L240 152L250 159L240 166Z" fill="#ffca68"/></svg>
