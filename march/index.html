@@ -27,9 +27,11 @@ stage.innerHTML=`
 :host{position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:#181425;transition:opacity .34s ease-out;touch-action:none;color:#fff1ca;font:600 15px Georgia,serif;text-align:center}
 :host(.out){opacity:0;pointer-events:none}
 .world{position:absolute;inset:0;margin:auto;width:min(100vw,70dvh);height:100%;overflow:hidden;background:#19162c}
-.world:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 76%,#110e1a61 86%,#0f0d1afc)}
-.ride{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
-.title{position:absolute;left:50%;width:min(92vw,54dvh);top:max(9%,env(safe-area-inset-top));transform:translateX(-50%);filter:drop-shadow(0 5px 9px #110b1b99);animation:appear .65s ease-out both}
+.world:after{content:"";position:absolute;inset:0;background:linear-gradient(#0f101df2,#101024e8 26%,#101024a0 41%,transparent 62% 78%,#0f0d1add 91%,#0f0d1a)}
+.ride{width:100%;height:100%;image-rendering:pixelated;object-fit:cover;object-position:50% 73%;display:block}
+.war{position:absolute;top:max(6%,env(safe-area-inset-top));height:min(20dvh,41vw);image-rendering:pixelated;filter:drop-shadow(0 5px 0 #0d0b18aa);animation:unfurl .5s ease-out;transform-origin:top}
+@keyframes unfurl{from{transform:translateY(-24px);opacity:0}}
+.title{position:absolute;left:50%;width:min(92vw,54dvh);top:calc(max(6%,env(safe-area-inset-top)) + min(20dvh,41vw) + 1.6dvh);transform:translateX(-50%);filter:drop-shadow(0 5px 9px #110b1b99);animation:appear .65s ease-out both}
 .dust{position:absolute;inset:0;pointer-events:none}
 .dust i{position:absolute;width:2px;height:3px;background:#ffcd71;box-shadow:0 0 5px #ff5715;animation:ember 3s linear infinite;opacity:0}
 .dock{position:absolute;left:50%;bottom:max(calc(env(safe-area-inset-bottom) + 18px),5.8%);transform:translateX(-50%);width:min(74vw,37dvh);text-shadow:0 2px 3px #100813,0 0 6px #110d19}
@@ -41,10 +43,10 @@ stage.innerHTML=`
 #retry{font:bold 16px Georgia,serif;min-height:46px;color:#2b1320;background:#ffbd62;border:2px solid #ffe4aa;padding:8px 32px}
 @keyframes appear{from{opacity:0;transform:translate(-50%,6px)}}
 @keyframes ember{0%{transform:translate(0,0)}15%,55%{opacity:.83}100%{opacity:0;transform:translate(21px,-84px)}}
-@media(prefers-reduced-motion:reduce){:host,.title,.dust i,#gold{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){:host,.war,.title,.dust i,#gold{animation:none;transition:none}}
 </style>
 <div class="world"><img class="ride" alt="" src="ride.webp"><div class="dust"></div></div>
-<img class="title" src="title.svg" alt="Evermarch">
+<img src="banner.png" class="war" alt=""><img class="title" src="title.svg" alt="Evermarch">
 <div class="dock"><p id="words" role="status">Gathering the army…</p><div class="rail"><div id="gold"></div></div><button id="retry" hidden>Try again</button></div>`
 const q=s=>stage.querySelector(s), bar=q('#gold'),words=q('#words'),retry=q('#retry')
 for(let i=0;i<25;i++){
@@ -93,7 +95,7 @@ async function load(){
  const key=await crypto.subtle.importKey('raw',Uint8Array.from(token.match(/../g),e=>parseInt(e,16)),'AES-GCM',false,['decrypt'])
  const controller=new AbortController()
  timer=setTimeout(()=>{controller.abort();fail()},90000)
- const res=await fetch('game.bin?v=r57a',{signal:controller.signal})
+ const res=await fetch('game.bin?v=r57b',{signal:controller.signal})
  if(!res.ok)throw Error('download')
  const size=Number(res.headers.get('Content-Length'))||6900000
  let data

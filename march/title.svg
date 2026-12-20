@@ -1,13 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 177" role="img" aria-label="Evermarch">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 63 480 115" role="img" aria-label="Evermarch">
  <defs><linearGradient id="metal" x2="0" y2="1">
  <stop stop-color="#fffad7"/><stop offset=".43" stop-color="#ffde85"/><stop offset=".48" stop-color="#ffc053"/><stop offset=".85" stop-color="#ed8c32"/><stop offset="1" stop-color="#ffc360"/>
- </linearGradient></defs><g transform="translate(240 36)"><g stroke-linejoin="miter">
-<path d="M-32 -17L-14 -7 0 -31 14 -7 32 -17 25 12H-25Z" fill="url(#metal)" stroke="#271526" stroke-width="5"/>
-<path d="M-27 -10L-14 -3 0 -26 14 -3 27 -10 23 10H-23Z" fill="url(#metal)"/>
-<path d="M-23 15H23V21H-23Z" fill="#ffb950"/>
-<path d="M0 -13L8 0 0 10 -8 0Z" fill="#7a2824"/><path d="M0 -9L5 0 0 5 -5 0Z" fill="#246dff"/>
-<path d="M0 -9V0H-5Z" fill="#ffd887"/>
-</g></g><g transform="translate(99 33)"><path id="wing" d="M0 0H100L90 6H10ZM16 10H80L71 14H24ZM34 18H66L56 21H39Z" fill="url(#metal)"/></g><use href="#wing" transform="translate(381 33) scale(-1 1)"/><g transform="translate(240 77) scale(3.31)">
+ </linearGradient></defs><g transform="translate(240 77) scale(3.31)">
  <defs><g id="EVERMARCH" fill-rule="evenodd"><path transform="translate(-68.5 0)" d="M0 0H11V4L9 2H5V6H7L9 5V10L7 8H5V13H9L12 10L11 15H0L1 13V2Z"/><path transform="translate(-55.25 0)" d="M0 0H7L5 2L8 11L11 2L9 0H15L10 15H5Z"/><path transform="translate(-39.0 0)" d="M0 0H11V4L9 2H5V6H7L9 5V10L7 8H5V13H9L12 10L11 15H0L1 13V2Z"/><path transform="translate(-25.75 0)" d="M0 0H10L13 3V6L10 9L14 15H9L6 9H5V13L7 15H0L1 13V2ZM5 2V7H8L9 6V3L8 2Z"/><path transform="translate(-10.5 0)" d="M0 0H6L9 7L12 0H18L17 2V13L18 15H12L13 13V5L9 14L5 5V13L6 15H0L1 13V2Z"/><path transform="translate(8.75 0)" d="M0 15L5 0H11L16 15H9L11 13L10 10H5L4 13L6 15ZM6 8H9L7.5 3Z"/><path transform="translate(26.0 0)" d="M0 0H10L13 3V6L10 9L14 15H9L6 9H5V13L7 15H0L1 13V2ZM5 2V7H8L9 6V3L8 2Z"/><path transform="translate(41.25 0)" d="M3 0H11V5L8 2H5L4 3V12L5 13H8L11 10V13L9 15H3L0 12V3Z"/><path transform="translate(53.5 0)" d="M0 0H7L5 2V6H10V2L8 0H15L14 2V13L15 15H8L10 13V8H5V13L7 15H0L1 13V2Z"/></g></defs>
  <use href="#EVERMARCH" y="1.4" stroke="#130f20" stroke-width="2.6"/>
  <use href="#EVERMARCH" stroke="#1a0f1b" stroke-width="2.35"/>
