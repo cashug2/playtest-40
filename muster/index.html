@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#201922"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Evermarch</title>
 <link rel="icon" href="icon-32.png?v=ember1"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=ember1">
@@ -84,7 +84,7 @@ async function load(){
  if(location.hash)history.replaceState(null,'',location.pathname+location.search)
  const controller=new AbortController()
  timer=setTimeout(()=>{controller.abort();fail()},90000)
- const res=await fetch('field.bin?v=r61n',{signal:controller.signal})
+ const res=await fetch('field.bin?v=r61o',{signal:controller.signal})
  if(!res.ok)throw Error('download')
  const size=Number(res.headers.get('Content-Length'))||6900000
  let data
