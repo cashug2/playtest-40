@@ -1,0 +1,11 @@
+{
+ "id":"./","name":"Evermarch","short_name":"Evermarch","lang":"en",
+ "description":"Raise a blue banner. Lead your army through four empires.",
+ "scope":"./","start_url":"./","display":"standalone","orientation":"portrait",
+ "theme_color":"#031339","background_color":"#031339",
+ "icons":[
+  {"src":"icon-192.png","type":"image/png","sizes":"192x192"},
+  {"src":"icon-512.png","type":"image/png","sizes":"512x512"},
+  {"src":"maskable.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+ ]
+}
