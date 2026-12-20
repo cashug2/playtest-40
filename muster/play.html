@@ -40,7 +40,7 @@ stage.innerHTML=`
 .rail:before,.rail:after{content:"";position:absolute;top:0;left:-5px;width:8px;height:8px;transform:rotate(45deg);background:#efb259;border:1px solid #471e19;box-shadow:inset 0 0 0 2px #ffe3a6}
 .rail:after{left:auto;right:-5px}
 #gold{height:100%;width:100%;background:linear-gradient(#fff0ae 0 24%,#ffbe50 25% 70%,#dc632e 71%);transform:scaleX(.01);transform-origin:left;transition:transform .18s ease-out}
-#retry{font:bold 16px Georgia,serif;min-height:46px;color:#2b1320;background:#ffbd62;border:2px solid #ffe4aa;padding:8px 32px}
+#retry{cursor:pointer;touch-action:manipulation;border-radius:4px;box-shadow:0 3px #421e19,inset 0 -4px #cb7034;min-width:184px;font:bold 16px Georgia,serif;min-height:46px;color:#2b1320;background:#ffbd62;border:2px solid #ffe4aa;padding:8px 32px}
 @keyframes appear{from{opacity:0;transform:translate(-50%,6px)}}
 @keyframes ember{0%{transform:translate(0,0)}15%,55%{opacity:.83}100%{opacity:0;transform:translate(21px,-84px)}}
 @media(prefers-reduced-motion:reduce){:host,.war,.title,.dust i,#gold{animation:none;transition:none}}
@@ -67,13 +67,32 @@ function fail(){
  retry.onclick=()=>location.reload()
 }
 const started=performance.now(), wait=ms=>new Promise(r=>setTimeout(r,ms))
-window.enterBattle=async()=>{
+window.enterBattle=async(needsGesture,startAudio)=>{
  clearTimeout(timer)
  if(failed)return
  complete=true
  progress(1);words.textContent='Ready for battle'
  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
  if(!calm)await wait(Math.max(190,1700-(performance.now()-started)))
+
+ if(needsGesture?.()){
+   words.hidden=true
+   q('.rail').hidden=true
+   retry.hidden=false
+   retry.textContent='Tap to march'
+   retry.setAttribute('aria-label','Start battle with sound')
+   await new Promise(resolve=>{
+     const proceed=()=>{
+       clearInterval(check)
+       cover.removeEventListener('click',proceed)
+       startAudio()
+       resolve()
+     }
+     const check=setInterval(()=>{if(!document.hidden&&!needsGesture())proceed()},160)
+     cover.addEventListener('click',proceed)
+     retry.style.outlineColor="#ffe6b4"
+   })
+ }
  cover.classList.add('out')
  if(!calm)await wait(350)
  cover.remove()
@@ -84,7 +103,7 @@ async function load(){
  if(location.hash)history.replaceState(null,'',location.pathname+location.search)
  const controller=new AbortController()
  timer=setTimeout(()=>{controller.abort();fail()},90000)
- const res=await fetch('field.bin?v=r61o',{signal:controller.signal})
+ const res=await fetch('field.bin?v=r61p',{signal:controller.signal})
  if(!res.ok)throw Error('download')
  const size=Number(res.headers.get('Content-Length'))||6900000
  let data
