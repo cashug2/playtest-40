@@ -1,12 +1,12 @@
 // Stage a whole revision before activating. A running battle keeps its own assets.
-const version='r61f'
+const version='r61g'
 const prefix='evermarch-king-'
 const bundle=prefix+version
-const music='evermarch-internal-score49'
-const files=['./','ride.webp','banner.png','title.svg','icon-32.png','icon-180.png','icon-192.png','icon-512.png','maskable.png','manifest.webmanifest','game.bin?v='+version]
+const music='evermarch-public-music'
+const files=['./','ride.webp','banner.png','title.svg','icon-32.png','icon-180.png','icon-192.png','icon-512.png','maskable.png','manifest.webmanifest','field.bin?v='+version]
 const local=path=>new URL(path,self.registration.scope).href
 const paths=new Set(files.map(local))
-const tracks=new Set(Array.from({length:8},(_,i)=>local('../score49/'+(i+1)+'.bin')))
+const tracks=new Set(Array.from({length:8},(_,i)=>local('./music/'+(i+1)+'.m4a')))
 self.oninstall=e=>e.waitUntil((async()=>{
  const cache=await caches.open(bundle)
  await cache.addAll(files.map(path=>new Request(local(path),{cache:'reload'})))
@@ -20,10 +20,14 @@ self.onfetch=e=>{
  const url=new URL(e.request.url)
  url.hash=''
  const song=tracks.has(url.href)
- const key=e.request.mode==='navigate'&&[local('./'),local('index.html')].includes(url.origin+url.pathname)?local('./'):url.href
+ const key=e.request.mode==='navigate'&&[local('./'),local('index.html'),local('play.html')].includes(url.origin+url.pathname)?local('./'):url.href
  if(!song&&!paths.has(key))return
  e.respondWith((async()=>{
    const cache=await caches.open(song?music:bundle).catch(()=>null)
+   // An installed copy must be able to pick up the next release.
+   if(e.request.mode==='navigate'){
+     try{const fresh=await fetch(e.request,{cache:'no-cache'});if(fresh.ok)return fresh}catch{}
+   }
    const hit=await cache?.match(key).catch(()=>null)
    if(hit)return hit
    const res=await fetch(e.request)
