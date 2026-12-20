@@ -1,9 +1,9 @@
 // Stage a whole revision before activating. A running battle keeps its own assets.
 const version='r61n'
 const prefix='evermarch-muster-'
-const bundle=prefix+version+'-direct'
+const bundle=prefix+version+'-ember1'
 const music='evermarch-public-music'
-const files=['./','ride.webp','banner.png','title.svg','icon-32.png','icon-180.png','icon-192.png','icon-512.png','maskable.png','manifest.webmanifest','field.bin?v='+version]
+const files=['./','ride.webp','banner.png','title.svg','icon-32.png?v=ember1','icon-180.png?v=ember1','icon-192.png?v=ember1','icon-512.png?v=ember1','maskable.png?v=ember1','manifest.webmanifest?v=ember1','field.bin?v='+version]
 const local=path=>new URL(path,self.registration.scope).href
 const paths=new Set(files.map(local))
 const tracks=new Set(Array.from({length:8},(_,i)=>local('./music/'+(i+1)+'.m4a')))
