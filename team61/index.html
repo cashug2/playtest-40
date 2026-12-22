@@ -1,11 +1,11 @@
-<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=ember1"><link rel="icon" href="icon-32.png?v=ember1"><title>Evermarch R61v9 Feedback</title>
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=ember1"><link rel="icon" href="icon-32.png?v=ember1"><title>Evermarch R61v10 Feedback</title>
 <body style="color:#f5e1b1;background:#191418;text-align:center;overflow:hidden;margin:0;height:100dvh;display:grid;place-items:center;font:18px system-ui"><p id="state">Evermarch</p>
 <script>
 (async()=>{
  const token=location.hash.slice(1)
  if(!/^[a-f0-9]{64}$/.test(token)) throw Error()
  const key=await crypto.subtle.importKey('raw',Uint8Array.from(token.match(/../g),e=>parseInt(e,16)),'AES-GCM',false,['decrypt'])
- const data=await fetch('game.bin?v=r61v9',{cache:'no-cache'})
+ const data=await fetch('game.bin?v=r61v10',{cache:'no-cache'})
  const bytes=new Uint8Array(await data.arrayBuffer())
  const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))
  const html=await new Response(new Blob([clear]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
