@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>@layer decision73,deck70,army54,homecoming;</style>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#131d2b" />
+    <link rel="icon" href="./icon-32.png" /><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="referrer" content="no-referrer">
+    <title>Evermarch</title>
+    <script type="module" crossorigin src="./assets/index-Bg_y1EG4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-raylfkFi.css">
+  </head>
+  <body>
+    <div id="statusEdge" aria-hidden="true"></div>
+    <canvas
+      id="map"
+      aria-label="Battlefield. Drag to pan, pinch or scroll to zoom."
+    ></canvas>
+    <header>
+      <div id="reserves">
+        <div id="money"><i></i><b id="gold"></b></div>
+        <span class="gems" hidden><b id="gems"></b></span
+        ><span class="crowns" hidden><b id="crowns"></b></span>
+      </div>
+      <div id="life"><span class="shield"></span><b id="hp">75</b></div>
+      <button id="town">
+        <small id="label"></small><strong id="name"></strong>
+      </button>
+      <button id="pause" aria-label="Settings"></button>
+      <div id="meter"></div>
+    </header>
+    <button hidden id="marketPitch"></button
+    ><button hidden id="courier"></button>
+    <div id="message" role="status"></div>
+    <button
+      id="follow"
+      hidden
+      aria-label="Follow the army"
+      title="Follow the army"
+    >
+      <span></span>
+    </button>
+    <section id="report" hidden></section>
+    <footer id="musterDeck">
+      <div id="haul" hidden></div>
+      <div hidden id="coach" role="status"></div>
+      <div id="strip">
+        <div id="training44" role="group" aria-label="Unit upgrades" hidden>
+          <button id="quantity44" aria-pressed="false" aria-label="Upgrade quantity 1">×1</button>
+          <span id="armyTitle">Army</span>
+        </div>
+        <button hidden id="musterBoost" aria-label="Reinforcements"></button>
+
+        <div id="skills" hidden role="group" aria-label="Battle skills">
+          <button id="autocast" aria-pressed="false">Auto</button>
+          <button
+            id="horn"
+            class="spell"
+            aria-label="War Horn"
+            title="War Horn"
+          >
+            <b></b>
+          </button>
+          <button id="rift" class="spell" aria-label="Rift" title="Rift">
+            <b></b>
+          </button>
+          <button id="invoke" hidden class="spell"></button
+          ><button id="cast1" hidden class="spell"></button
+          ><button id="cast2" hidden class="spell"></button>
+        </div>
+      </div>
+      
+      <div id="cards" role="group" aria-label="Army upgrades">
+        <div></div><div></div><div></div>
+      </div>
+    </footer>
+    <nav id="tabs" aria-label="Main"></nav>
+    <dialog id="court">
+      <div id="menuGold"><div id="menuFunds"></div><div id="fundNote" role="status" hidden></div><button type="button" id="chapterBack" aria-label="Back" hidden><svg viewBox="0 0 20 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="#a66239" d="M0 8h2V6h2V4h2V2h3v5h9v2h2v6h-3v-3H9v4H6v-2H4v-2H2v-2H0z"/><path fill="#ffdb90" d="M0 6h2V4h2V2h2V0h3v5h9v2h2v6h-3v-3h-2V9H9v5H6v-2H4v-2H2V8H0z"/></svg></button></div>
+      <div id="panel"></div>
+      <nav id="inside" aria-label="Main"></nav>
+    </dialog>
+  </body>
+</html>
